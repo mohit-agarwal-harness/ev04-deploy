@@ -1,0 +1,32 @@
+service:
+  name: EV04 Service
+  identifier: ev04_service
+  tags: {}
+  serviceDefinition:
+    type: Kubernetes
+    spec:
+      artifacts:
+        primary:
+          primaryArtifactRef: nginx
+          sources:
+            - identifier: nginx
+              type: DockerRegistry
+              spec:
+                connectorRef: dockerhub
+                imagePath: library/nginx
+                tag: 1.27-alpine
+      manifests:
+        - manifest:
+            identifier: ev04_nginx
+            type: K8sManifest
+            spec:
+              store:
+                type: Github
+                spec:
+                  connectorRef: ev04_github
+                  repoName: mohit-agarwal-harness/ev04-deploy
+                  gitFetchType: Branch
+                  paths:
+                    - manifests/ev04-nginx.yaml
+                  branch: main
+              skipResourceVersioning: false
